@@ -256,12 +256,59 @@ class LegislationTransformerTests(unittest.TestCase):
         source = (FIXTURES / "uk_gdpr_article_017.xhtml").read_text(encoding="utf-8")
         markdown = LegislationTransformer().transform(source, citation="UK GDPR Art. 17")
 
-        self.assertIn("|  | Offence | Data subject |", markdown)
-        row_10 = next(line for line in markdown.splitlines() if line.startswith("| 10. |"))
+        # Paragraph 4(a) names the offence "column 1" and the data subject
+        # "column 2", so the unheaded entry-number column folds into Offence.
+        self.assertIn("| Offence | Data subject |", markdown)
+        self.assertNotIn("|  | Offence |", markdown)
+        row_10 = next(line for line in markdown.splitlines() if line.startswith("| 10. "))
         self.assertIn("(S.I. 1997/1180 (N.I. 9)) (harassment offences: Northern Ireland)", row_10)
+        self.assertEqual(row_10.count(" | "), 1)
+        self.assertTrue(row_10.endswith("| The person against whom the offence is committed |"))
         self.assertLess(
             markdown.index("The table is as follows"), markdown.index("| Offence |")
         )
+
+    def test_unheaded_entry_number_column_folds_into_the_next(self):
+        source = (
+            '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+            "<table><thead><tr><th></th><th>Offence</th><th>Person</th></tr></thead><tbody>"
+            "<tr><th>1.</th><td>First offence.</td><td>First person.</td></tr>"
+            "<tr><th>2A</th><td>Second offence.</td><td>Second person.</td></tr>"
+            "<tr><td></td><td>Third offence.</td><td>Third person.</td></tr>"
+            "</tbody></table></div>"
+        )
+        markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+        self.assertIn(
+            "| Offence | Person |\n| --- | --- |\n"
+            "| 1. First offence. | First person. |\n"
+            "| 2A Second offence. | Second person. |\n"
+            "| Third offence. | Third person. |",
+            markdown,
+        )
+
+    def test_unheaded_column_of_words_stays_apart(self):
+        source = (
+            '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+            "<table><thead><tr><th></th><th>Rate</th></tr></thead><tbody>"
+            "<tr><th>1.</th><td>5%</td></tr>"
+            "<tr><th>Standard band</th><td>20%</td></tr>"
+            "</tbody></table></div>"
+        )
+        markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+        self.assertIn("|  | Rate |\n| --- | --- |\n| 1. | 5% |\n| Standard band | 20% |", markdown)
+
+    def test_unheaded_column_needs_a_named_column_beside_it(self):
+        source = (
+            '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+            "<table><thead><tr><th></th><th></th></tr></thead><tbody>"
+            "<tr><td>1.</td><td>Only entry.</td></tr>"
+            "</tbody></table></div>"
+        )
+        markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+        self.assertIn("| 1. | Only entry. |", markdown)
 
     def test_table_keeps_untagged_prose_around_it(self):
         source = (

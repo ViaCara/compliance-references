@@ -2,6 +2,13 @@
 
 Drift log. Newer entries first.
 
+## 2026-12-02
+- **corpus/statute/uk/gdpr/article-017.md** hash 5f0f104 -> e728b33
+  - source: https://www.legislation.gov.uk/eur/2016/679/article/17/data.xht
+  - prior_sha256: 5f0f104423b55159ca43dc23f025b6afe6644db833d4bbc4ef377607d00b4d20
+  - new_sha256:   e728b33dff02176a5db8e2a171aadc6fb1aa388a98584762daccf710c06a9925
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
 ## 2026-11-27
 - **corpus/statute/uk/roa-exceptions-order-1975/article-003.md** hash 9288f4e -> 25ca365
   - source: https://www.legislation.gov.uk/uksi/1975/1023/article/3/data.xht
