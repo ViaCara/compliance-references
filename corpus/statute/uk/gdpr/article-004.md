@@ -6,9 +6,9 @@ kind: legislation_article
 citation: UK GDPR Article 4
 source_uri: "https://www.legislation.gov.uk/eur/2016/679/article/4/data.xht"
 source_format: xhtml
-revision_id: "Thu, 15 Oct 2026 17:10:36 GMT"
-content_sha256: a829228d1128d02298d6cd90d17ec8be8931dab33e7a1a33c9b7db5dac338b49
-last_fetched: 2026-11-10
+revision_id: "Thu, 26 Nov 2026 17:05:01 GMT"
+content_sha256: 39b97d07bd68dd36c017a5b130cdbd8dd95575ec0090bb12ac532876eb3f165a
+last_fetched: 2026-12-02
 language: en-GB
 enforcement_status: in_force
 ---
@@ -30,7 +30,7 @@ _Definitions_
 
 (1) ‘personal data’ means any information relating to an identified or identifiable natural person (‘data subject’); an identifiable natural person is one who can be identified, directly or indirectly, in particular by reference to an identifier such as a name, an identification number, location data, an online identifier or to one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person;
 
-(2) ‘processing’ means any operation or set of operations which is performed on personal data or on sets of personal data, whether or not by automated means, such as collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise m.aking available, alignment or combination, restriction, erasure or destruction;
+(2) ‘processing’ means any operation or set of operations which is performed on personal data or on sets of personal data, whether or not by automated means, such as collection, recording, organisation, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination, restriction, erasure or destruction;
 
 (3) ‘restriction of processing’ means the marking of stored personal data with the aim of limiting their processing in the future;
 

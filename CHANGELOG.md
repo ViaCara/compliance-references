@@ -2,6 +2,13 @@
 
 Drift log. Newer entries first.
 
+## 2026-12-02
+- **corpus/statute/uk/gdpr/article-004.md** hash a829228 -> 39b97d0
+  - source: https://www.legislation.gov.uk/eur/2016/679/article/4/data.xht
+  - prior_sha256: a829228d1128d02298d6cd90d17ec8be8931dab33e7a1a33c9b7db5dac338b49
+  - new_sha256:   39b97d07bd68dd36c017a5b130cdbd8dd95575ec0090bb12ac532876eb3f165a
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
 ## 2026-11-23
 - **corpus/guidance/eu/commission/ai-content-code-of-practice.md** new file: curated quotes from the final Code of Practice on Transparency of AI-Generated Content (European Commission, 10 June 2026). Section 1 marking and detection measures for providers under Article 50(2) and (5) of the AI Act, Section 2 labelling and EU icon measures for deployers under Article 50(4) and (5), and Annex 1. Human review pending.
 
