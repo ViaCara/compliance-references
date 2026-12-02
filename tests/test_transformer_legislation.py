@@ -318,11 +318,15 @@ class LegislationTransformerTests(unittest.TestCase):
             "<tr><th>(a)</th><td>First.</td></tr>"
             "<tr><th>(iv)</th><td>Second.</td></tr>"
             "<tr><th>(2)</th><td>Third.</td></tr>"
+            "<tr><th>4)</th><td>Fourth.</td></tr>"
             "</tbody></table></div>"
         )
         markdown = LegislationTransformer().transform(source, citation="Art. 1")
 
-        self.assertIn("| Person |\n| --- |\n| (a) First. |\n| (iv) Second. |\n| (2) Third. |", markdown)
+        self.assertIn(
+            "| Person |\n| --- |\n| (a) First. |\n| (iv) Second. |\n| (2) Third. |\n| 4) Fourth. |",
+            markdown,
+        )
 
     def test_unheaded_column_needs_a_named_column_beside_it(self):
         source = (
