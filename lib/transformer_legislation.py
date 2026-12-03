@@ -730,6 +730,7 @@ def _table_markdown(table: ET.Element) -> str:
     first_all_th = bool(first_row) and all(_localname(cell.tag) == "th" for cell in first_row)
     if has_thead or first_all_th:
         grid = _merge_header_groups(grid, first_row, heading_columns[1:])
+        grid = _fold_entry_numbers(grid)
         width = len(grid[0])
         header, body = grid[0], grid[1:]
     else:
@@ -742,6 +743,31 @@ def _table_markdown(table: ET.Element) -> str:
     lines.extend(render(line) for line in body)
     table_text = "\n".join(lines)
     return f"**{caption}**\n\n{table_text}" if caption else table_text
+
+
+# An entry number such as "1.", "1)", "2A", "(1)", "(a)" or "(iv)". Letters
+# count only in brackets, so a short word such as "low" is not read as one.
+_ENTRY_NUMBER = re.compile(r"\d+[A-Z]*[.)]?|\((?:\d+[A-Z]*|[a-z]{1,4})\)")
+
+
+def _fold_entry_numbers(grid: list[list[str]]) -> list[list[str]]:
+    """Fold an unheaded first column of entry numbers into the next column.
+
+    A statute that names "column 1" and "column 2" counts the headed
+    columns: UK GDPR Art. 17 puts each entry number in a column with an
+    empty heading before Offence and Data subject. The first column folds
+    only when its heading is empty, the next heading has text and every
+    filled cell below is an entry number; the number leads its row's text."""
+    header = grid[0]
+    if len(header) < 2 or header[0] or not header[1]:
+        return grid
+    numbers = [line[0] for line in grid[1:] if line[0]]
+    if not numbers or not all(_ENTRY_NUMBER.fullmatch(text) for text in numbers):
+        return grid
+    folded = [header[1:]]
+    for line in grid[1:]:
+        folded.append([" ".join(text for text in line[:2] if text), *line[2:]])
+    return folded
 
 
 def _merge_header_groups(
