@@ -745,9 +745,17 @@ def _table_markdown(table: ET.Element) -> str:
     return f"**{caption}**\n\n{table_text}" if caption else table_text
 
 
-# An entry number such as "1.", "1)", "2A", "(1)", "(a)" or "(iv)". Letters
-# count only in brackets, so a short word such as "low" is not read as one.
-_ENTRY_NUMBER = re.compile(r"\d+[A-Z]*[.)]?|\((?:\d+[A-Z]*|[a-z]{1,4})\)")
+# An entry number as legislation writes it: a number closed by a full stop
+# or bracket ("1.", "1000.", "1)"), a bare number of at most three digits
+# ("2A"), or a bracketed number ("(1)"), letter label ("(a)", "(aa)", "(ia)",
+# "(aaa)", "(za)", "(zza)", "(zaa)") or Roman numeral up to lxxxix with an
+# inserted letter ("(iv)", "(xli)", "(iia)"). A year such as "2025" or a word
+# such as "(low)" or "(civil)" is not one; a short word in brackets that reads
+# as a label, such as "(lid)", is the case this cannot tell apart.
+_ENTRY_NUMBER = re.compile(
+    r"\d+[A-Z]*[.)]|\d{1,3}[A-Z]*"
+    r"|\(\s*(?:\d+[A-Z]*|[a-z]{1,2}|([a-z])\1\1|z[a-z]{1,2}|(?:xl|l?x{0,3})(?:ix|iv|v?i{0,3})[a-z]?)\s*\)"
+)
 
 
 def _fold_entry_numbers(grid: list[list[str]]) -> list[list[str]]:
