@@ -356,7 +356,7 @@ class LegislationTransformerTests(unittest.TestCase):
         self.assertIn("| Person |\n| --- |\n| ( a ) First. |\n| (b) Second. |\n| (aa) Third. |", markdown)
 
     def test_inserted_and_long_entry_numbers_fold(self):
-        for labels in (("(i)", "(ia)", "(ii)"), ("(b)", "(ba)", "(za)"), ("(iii)", "(iiia)", "(xiv)"), ("999.", "1000.", "1001.")):
+        for labels in (("(i)", "(ia)", "(ii)"), ("(b)", "(ba)", "(za)"), ("(iii)", "(iiia)", "(xiv)"), ("(xl)", "(xli)", "(lxxx)"), ("(aa)", "(aaa)", "(bbb)"), ("999.", "1000.", "1001.")):
             with self.subTest(labels=labels):
                 rows = "".join(f"<tr><th>{label}</th><td>Entry {i}.</td></tr>" for i, label in enumerate(labels))
                 source = (
