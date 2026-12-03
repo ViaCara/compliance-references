@@ -329,7 +329,7 @@ class LegislationTransformerTests(unittest.TestCase):
         )
 
     def test_unheaded_column_of_bracketed_words_or_years_stays_apart(self):
-        for first, second in (("(low)", "(high)"), ("2025", "2026")):
+        for first, second in (("(low)", "(high)"), ("2025", "2026"), ("(civil)", "(i)")):
             with self.subTest(first=first):
                 source = (
                     '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
@@ -354,6 +354,18 @@ class LegislationTransformerTests(unittest.TestCase):
         markdown = LegislationTransformer().transform(source, citation="Art. 1")
 
         self.assertIn("| Person |\n| --- |\n| ( a ) First. |\n| (b) Second. |\n| (aa) Third. |", markdown)
+
+    def test_inserted_and_long_entry_numbers_fold(self):
+        for labels in (("(i)", "(ia)", "(ii)"), ("(b)", "(ba)", "(za)"), ("(iii)", "(iiia)", "(xiv)"), ("999.", "1000.", "1001.")):
+            with self.subTest(labels=labels):
+                rows = "".join(f"<tr><th>{label}</th><td>Entry {i}.</td></tr>" for i, label in enumerate(labels))
+                source = (
+                    '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+                    f"<table><thead><tr><th></th><th>Person</th></tr></thead><tbody>{rows}</tbody></table></div>"
+                )
+                markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+                self.assertIn(f"| Person |\n| --- |\n| {labels[0]} Entry 0. |", markdown)
 
     def test_unheaded_column_needs_a_named_column_beside_it(self):
         source = (

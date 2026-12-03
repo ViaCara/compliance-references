@@ -745,12 +745,15 @@ def _table_markdown(table: ET.Element) -> str:
     return f"**{caption}**\n\n{table_text}" if caption else table_text
 
 
-# An entry number such as "1.", "1)", "2A", "(1)", "(a)", "( a )", "(aa)" or
-# "(iv)". A number has at most three digits, so a year is not one, and
-# letters count only in brackets as one letter, a doubled letter or a Roman
-# numeral, so a word such as "low" or "(high)" is not one.
+# An entry number as legislation writes it: a number closed by a full stop
+# or bracket ("1.", "1000.", "1)"), a bare number of at most three digits
+# ("2A"), or a bracketed number ("(1)"), letter pair ("(a)", "(aa)", "(ia)",
+# "(za)") or Roman numeral up to xxxix with an inserted letter ("(iv)",
+# "(iia)"). A year such as "2025" or a word such as "(low)" or "(civil)" is
+# not one; a two-letter word in brackets is the case this cannot tell apart.
 _ENTRY_NUMBER = re.compile(
-    r"\d{1,3}[A-Z]*[.)]?|\(\s*(?:\d{1,3}[A-Z]*|([a-z])\1?|[ivxlc]+)\s*\)"
+    r"\d+[A-Z]*[.)]|\d{1,3}[A-Z]*"
+    r"|\(\s*(?:\d+[A-Z]*|[a-z]{1,2}|x{0,3}(?:ix|iv|v?i{0,3})[a-z]?)\s*\)"
 )
 
 
