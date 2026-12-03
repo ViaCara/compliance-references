@@ -328,6 +328,33 @@ class LegislationTransformerTests(unittest.TestCase):
             markdown,
         )
 
+    def test_unheaded_column_of_bracketed_words_or_years_stays_apart(self):
+        for first, second in (("(low)", "(high)"), ("2025", "2026")):
+            with self.subTest(first=first):
+                source = (
+                    '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+                    "<table><thead><tr><th></th><th>Rate</th></tr></thead><tbody>"
+                    f"<tr><th>{first}</th><td>5%</td></tr>"
+                    f"<tr><th>{second}</th><td>20%</td></tr>"
+                    "</tbody></table></div>"
+                )
+                markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+                self.assertIn(f"|  | Rate |\n| --- | --- |\n| {first} | 5% |", markdown)
+
+    def test_spaced_bracketed_label_counts_as_an_entry_number(self):
+        source = (
+            '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+            "<table><thead><tr><th></th><th>Person</th></tr></thead><tbody>"
+            "<tr><th>( a )</th><td>First.</td></tr>"
+            "<tr><th>(b)</th><td>Second.</td></tr>"
+            "<tr><th>(aa)</th><td>Third.</td></tr>"
+            "</tbody></table></div>"
+        )
+        markdown = LegislationTransformer().transform(source, citation="Art. 1")
+
+        self.assertIn("| Person |\n| --- |\n| ( a ) First. |\n| (b) Second. |\n| (aa) Third. |", markdown)
+
     def test_unheaded_column_needs_a_named_column_beside_it(self):
         source = (
             '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
