@@ -107,9 +107,6 @@ class DirectMarketingSourceTests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ReferAFriendSourceTests(unittest.TestCase):
     """Pins the ICO's detailed guidance on instigation and 'refer a friend'
@@ -144,3 +141,7 @@ class ReferAFriendSourceTests(unittest.TestCase):
 
     def test_index_lists_the_entry(self):
         self.assertIn(self.SOURCE_ID, INDEX.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
