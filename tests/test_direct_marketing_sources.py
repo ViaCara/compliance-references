@@ -99,6 +99,7 @@ class DirectMarketingSourceTests(unittest.TestCase):
                 "ico-direct-marketing-guidance-identify",
                 "ico-electronic-mail-marketing-key-concepts",
                 "ico-guide-to-pecr-electronic-mail-marketing",
+                "ico-how-to-comply-with-pecr-electronic-mail-marketing",
                 "guernsey-dpl-2017-s-017",
                 "jersey-dpjl-2018-art-036",
             },
@@ -108,3 +109,38 @@ class DirectMarketingSourceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReferAFriendSourceTests(unittest.TestCase):
+    """Pins the ICO's detailed guidance on instigation and 'refer a friend'
+    schemes: encouraging people to pass marketing on instigates it, and the
+    guidance draws the line between a ready-made message and a page that
+    only explains the scheme."""
+
+    SOURCE_ID = "ico-how-to-comply-with-pecr-electronic-mail-marketing"
+
+    def setUp(self):
+        sources = json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]
+        self.source = next(s for s in sources if s["id"] == self.SOURCE_ID)
+        self.fields, self.body = parse((CORPUS / self.source["target"]).read_text(encoding="utf-8"))
+
+    def test_entry_matches_its_manifest_row_and_hash(self):
+        self.assertEqual(self.SOURCE_ID, self.fields["id"])
+        self.assertEqual(self.source["source_uri"], self.fields["source_uri"])
+        self.assertEqual("curated_quotes", self.fields["kind"])
+        self.assertEqual("guidance", self.fields["enforcement_status"])
+        self.assertEqual(self.fields["content_sha256"], body_sha256(self.body))
+
+    def test_quotes_carry_the_instigation_rule_and_both_examples(self):
+        for quote in (
+            "You’re likely to be instigating if you encourage, incite, incentivise or ask someone else",
+            "You don’t need to give an incentive for it to count as instigating.",
+            "The retailer then automatically creates a marketing email for the customer to send",
+            "The page does not tell the customer how to share the scheme or suggest that they should send emails or texts.",
+            "the company is not responsible under PECR because they are not instigating those messages.",
+        ):
+            with self.subTest(quote=quote[:40]):
+                self.assertIn(quote, self.body)
+
+    def test_index_lists_the_entry(self):
+        self.assertIn(self.SOURCE_ID, INDEX.read_text(encoding="utf-8"))
