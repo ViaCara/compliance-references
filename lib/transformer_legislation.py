@@ -335,7 +335,7 @@ class LegislationTransformer:
                 if text or number:
                     if text:
                         emitted_any = True
-                    else:
+                    elif _localname(element.tag) == "p":
                         bare_numbers.add(pos)
                     body = "_(repealed)_" if _is_repealed_marker(text) else text
                     out.append((pos, False, f"{self._LEVELS[container_level]}{number} {body}".strip()))
@@ -386,7 +386,7 @@ class LegislationTransformer:
             yield from (text for _, _, text in out)
             return
         # Untagged prose: headings stay, and the fallback adds each paragraph
-        # (a bare number too) and table, all in document order.
+        # (one that holds a bare number too) and table, all in document order.
         merged: list[tuple[int, str]] = [
             (pos, text) for pos, is_table, text in out if not is_table and pos not in bare_numbers
         ]
