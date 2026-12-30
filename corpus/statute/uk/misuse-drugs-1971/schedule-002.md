@@ -6,9 +6,9 @@ kind: legislation_schedule
 citation: Misuse of Drugs Act 1971 Schedule 2
 source_uri: "https://www.legislation.gov.uk/ukpga/1971/38/schedule/2/data.xht"
 source_format: xhtml
-revision_id: "Thu, 15 Oct 2026 17:10:36 GMT"
-content_sha256: 0afbadf61bf950ac4a382473826f994c845136a7f026b4ddad5ad743ebb2f712
-last_fetched: 2026-11-10
+revision_id: "Thu, 26 Nov 2026 17:05:01 GMT"
+content_sha256: 11cb07adf5b1950cd487490798bd2c452563b6265bdeba68b1363e8e622c7351
+last_fetched: 2026-12-30
 language: en-GB
 enforcement_status: in_force
 ---
@@ -19,6 +19,8 @@ _Controlled Drugs_
 **Part I - Class A Drugs**
 
 1 The following substances and products, namely:—
+
+(a)
 
 Acetorphine.
 
@@ -458,6 +460,8 @@ b,2,5-Trimethoxy-4-methylphenethylamine;
 
 1 The following substances and products, namely:—
 
+(a)
+
 Acetyldihydrocodeine.
 
 Amphetamine.
@@ -645,6 +649,8 @@ Any compound structurally derived from 3-(2,2,3,3-tetramethylcyclopropylcarbonyl
 **Part III - Class C Drugs**
 
 1 The following substances, namely:—
+
+(a)
 
 Adinazolam (1-(8-Chloro-6-phenyl-4H-[1,2,4]triazolo[4,3-a][1,4]benzodiazepin-1-yl)-N,N-dimethylmethanamine).
 
@@ -878,6 +884,8 @@ Zolpidem
 
 Zopiclone.
 
+(b)
+
 5α–Androstane–3,17–diol.
 
 Androst-4-ene-3,17-diol.
@@ -1041,6 +1049,8 @@ Trenbolone.
 (ii) by substitution in the aromatic ring to any extent with alkyl, alkoxy, alkylenedioxy, halide or haloalkyl groups.
 
 (d) any substance which is an ester or ether (or, where more than one hydroxyl function is available, both an ester and an ether) of a substance specified in sub-paragraph (b) or described in sub-paragraph (c) above ...;
+
+(e)
 
 Chorionic Gonadotrophin (HCG).
 

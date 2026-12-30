@@ -285,6 +285,7 @@ class LegislationTransformer:
         out: list[tuple[int, bool, str]] = []
         position = {id(element): index for index, element in enumerate(root.iter())}
         headings: set[int] = set()
+        bare_numbers: set[int] = set()
         # Tables beside the provision body (page furniture) are not the law.
         in_snippet = {id(element) for element in self._snippet(root).iter()}
         contained = self._contained_elements(root)
@@ -329,8 +330,13 @@ class LegislationTransformer:
             if container_level is not None:
                 number = self._number(element, level=container_level)
                 text = self._text(element, level=container_level)
-                if text:
-                    emitted_any = True
+                # A paragraph that holds only sub-paragraphs has a number and no
+                # words; dropping it would hide which limbs belong together.
+                if text or number:
+                    if text:
+                        emitted_any = True
+                    elif _localname(element.tag) == "p":
+                        bare_numbers.add(pos)
                     body = "_(repealed)_" if _is_repealed_marker(text) else text
                     out.append((pos, False, f"{self._LEVELS[container_level]}{number} {body}".strip()))
                 continue
@@ -380,8 +386,10 @@ class LegislationTransformer:
             yield from (text for _, _, text in out)
             return
         # Untagged prose: headings stay, and the fallback adds each paragraph
-        # and table, all in document order.
-        merged: list[tuple[int, str]] = [(pos, text) for pos, is_table, text in out if not is_table]
+        # (one that holds a bare number too) and table, all in document order.
+        merged: list[tuple[int, str]] = [
+            (pos, text) for pos, is_table, text in out if not is_table and pos not in bare_numbers
+        ]
         saw_repealed_only = True
         for element in self._snippet(root).iter():
             if id(element) in in_tables:

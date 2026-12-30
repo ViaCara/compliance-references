@@ -67,6 +67,26 @@ class AgencyStatusSourceTests(unittest.TestCase):
                 self.assertEqual(source["source_uri"], fields["source_uri"])
                 self.assertIn(passage, _flat(body))
 
+    def test_tutoring_guidance_carries_every_payment_mechanism_condition(self):
+        """The guidance permits a third party payment mechanism only when all
+        five conditions are met, so a partial list would misstate the test."""
+        source = self.sources["fwa-tutoring-services-guidance"]
+        _, body = parse((CORPUS / source["target"]).read_text(encoding="utf-8"))
+        for passage in (
+            "the employment business has an obligation to pay the worker directly for all hours worked",
+            "to withhold payment from a work-seeker for hours they have worked on any of the grounds in regulation 12",
+            "prohibited by regulation 8 of the conduct regulations from paying or being involved with paying",
+            "the following conditions must be met",
+            "generates separate invoices for an employment agency and a tutor",
+            "must each feed into that third party independently and bear their own costs",
+            "the hirer could pay a combined sum to that third party",
+            "an independent account that does not belong to either the tutor or employment agency",
+            "splits the combined sum into the correct amounts and pays the tutor and employment agency respectively",
+            "there needs to be transparency in the documents",
+        ):
+            with self.subTest(passage=passage[:40]):
+                self.assertIn(passage, _flat(body))
+
 
 if __name__ == "__main__":
     unittest.main()

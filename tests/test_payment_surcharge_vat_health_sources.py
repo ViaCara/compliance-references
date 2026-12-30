@@ -1,7 +1,8 @@
 """Consumer Rights (Payment Surcharges) Regulations 2012 and Value Added Tax
-Act 1994 Schedule 9 Group 7: the ban on fees for consumer card and similar
-payments, the health-services exclusion that applies to regulation 4 only, and
-the VAT exemption for medical care by registered health professionals."""
+Act 1994 section 8 and Schedule 9 Group 7: the ban on fees for consumer card and
+similar payments, the health-services exclusion that applies to regulation 4
+only, the reverse charge on services bought from abroad and the VAT exemption
+for medical care by registered health professionals."""
 
 import json
 import re
@@ -23,6 +24,11 @@ SOURCES = {
     "payment-surcharges-regs-2012-reg-006a": ("legislation_regulation", "payment-surcharges-regs-2012", SURCHARGES.format("6A")),
     "payment-surcharges-regs-2012-reg-006b": ("legislation_regulation", "payment-surcharges-regs-2012", SURCHARGES.format("6B")),
     "payment-surcharges-regs-2012-reg-010": ("legislation_regulation", "payment-surcharges-regs-2012", SURCHARGES.format("10")),
+    "vata-1994-s-008": (
+        "legislation_section",
+        "vata-1994",
+        "https://www.legislation.gov.uk/ukpga/1994/23/section/8/data.xht",
+    ),
     "vata-1994-sch-009-grp-007": (
         "legislation_schedule",
         "vata-1994",
@@ -52,6 +58,11 @@ PASSAGES = {
     ],
     "payment-surcharges-regs-2012-reg-010": [
         "the contract for the purposes of which the payment is made is to be treated as providing for the",
+    ],
+    "vata-1994-s-008": [
+        "there were a supply of the services by the recipient in the United Kingdom in the course or furtherance of a business",
+        "the recipient is a relevant business person who belongs in the United Kingdom",
+        "Part 2 of Schedule 9 and not specified in Part 3 of that Schedule",
     ],
     "vata-1994-sch-009-grp-007": [
         "The supply of services consisting in the provision of medical care by a person registered or enrolled in any of the following",
