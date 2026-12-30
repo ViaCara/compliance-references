@@ -329,8 +329,10 @@ class LegislationTransformer:
             if container_level is not None:
                 number = self._number(element, level=container_level)
                 text = self._text(element, level=container_level)
-                if text:
-                    emitted_any = True
+                # A paragraph that holds only sub-paragraphs has a number and no
+                # words; dropping it would hide which limbs belong together.
+                if text or number:
+                    emitted_any = emitted_any or bool(text)
                     body = "_(repealed)_" if _is_repealed_marker(text) else text
                     out.append((pos, False, f"{self._LEVELS[container_level]}{number} {body}".strip()))
                 continue

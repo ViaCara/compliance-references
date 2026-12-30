@@ -70,6 +70,10 @@ class PaymentCharityDataSharingSourceTests(unittest.TestCase):
                 "only if you have the authority to affect the legal relations of your principal",
                 "payment instruments that can be used on online marketplaces are unlikely to do so",
             ],
+            "fca-perg-15-3": [
+                "Any business offering payment initiation services as a regular occupation or business activity will require this permission",
+                "does not come into possession of personalised security credentials, is not carrying out a payment initiation service",
+            ],
             "charity-commission-pb1": [
                 "That ‘someone’ might be an individual or an organisation.",
                 "‘the poor’ does not just mean the very poorest in society",

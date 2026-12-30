@@ -16,6 +16,14 @@ EXPECTED = {
         "uksi/2003/3319/regulation/2/data.xht",
         "in need of care or attention",
     ),
+    "conduct-regs-2003-reg-005": (
+        "uksi/2003/3319/regulation/5/data.xht",
+        "able to cancel or withdraw from those services at any time without incurring any detriment or penalty",
+    ),
+    "conduct-regs-2003-reg-008": (
+        "uksi/2003/3319/regulation/8/data.xht",
+        "with a view to that person paying to, or making arrangements for the payment to",
+    ),
     "conduct-regs-2003-reg-013": (
         "uksi/2003/3319/regulation/13/data.xht",
         "whether that service is a work-finding service for which the Act prohibits",
@@ -73,6 +81,14 @@ class AgencyConductSourceTests(unittest.TestCase):
                 frontmatter, text = parse(body)
                 self.assertEqual(source_id, frontmatter["id"])
                 self.assertIn(phrase, text)
+
+    def test_payment_exceptions_keep_their_paragraph_numbers(self):
+        """Regulation 8(2)(a) needs limbs (i) and (ii) together; (b) is the
+        alternative. Without the "(a)" line the three read as one list."""
+        body = (CORPUS / self.sources["conduct-regs-2003-reg-008"]["target"]).read_text(encoding="utf-8")
+        exceptions = body[body.index("(2) Paragraph (1) shall not apply") :]
+        numbers = [line.split()[0] for line in exceptions.splitlines() if line.strip()]
+        self.assertEqual(["(2)", "(a)", "(i)", "(ii)", "(b)"], numbers)
 
 
 if __name__ == "__main__":

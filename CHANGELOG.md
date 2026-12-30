@@ -2,6 +2,31 @@
 
 Drift log. Newer entries first.
 
+## 2026-12-30
+- **corpus/statute/uk/misuse-drugs-1971/schedule-002.md** hash 0afbadf -> 11cb07a
+  - source: https://www.legislation.gov.uk/ukpga/1971/38/schedule/2/data.xht
+  - prior_sha256: 0afbadf61bf950ac4a382473826f994c845136a7f026b4ddad5ad743ebb2f712
+  - new_sha256:   11cb07adf5b1950cd487490798bd2c452563b6265bdeba68b1363e8e622c7351
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
+- **corpus/statute/uk/vata-1994/section-008.md** new file
+  - source: https://www.legislation.gov.uk/ukpga/1994/23/section/8/data.xht
+  - prior_sha256: (new file)
+  - new_sha256:   3ce256f24d8dd70249000f369249a50aa0008a1c2083e37fd028810673d7caf1
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
+- **corpus/statute/uk/conduct-regs-2003/regulation-008.md** new file
+  - source: https://www.legislation.gov.uk/uksi/2003/3319/regulation/8/data.xht
+  - prior_sha256: (new file)
+  - new_sha256:   e2d8f15a3fd1caf4c1cba5e6cef7ec877b22595097594fb3278ed5a5bd504601
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
+- **corpus/statute/uk/conduct-regs-2003/regulation-005.md** new file
+  - source: https://www.legislation.gov.uk/uksi/2003/3319/regulation/5/data.xht
+  - prior_sha256: (new file)
+  - new_sha256:   2d7b7bca5bf194b688086a67e5b5e71a2e5bb8bde51e887ae4f2bc209a7ed6c8
+  - revision: Thu, 26 Nov 2026 17:05:01 GMT
+
 ## 2026-12-02
 - **corpus/statute/uk/gdpr/article-017.md** hash 5f0f104 -> e728b33
   - source: https://www.legislation.gov.uk/eur/2016/679/article/17/data.xht
