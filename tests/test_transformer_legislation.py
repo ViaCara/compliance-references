@@ -1010,6 +1010,24 @@ class LegislationTransformerTests(unittest.TestCase):
             lines[-3:],
         )
 
+    def test_fallback_emits_a_number_only_paragraph_once(self):
+        # The limb is untagged, so the fallback adds every paragraph itself and
+        # the container's number must not come from both routes.
+        src = (
+            '<div xmlns="http://www.w3.org/1999/xhtml" class="LegSnippet">'
+            '<p class="LegClearFix LegP3Container">'
+            '<span class="LegDS LegLHS LegP3No">(a)</span>'
+            '<span class="LegDS LegRHS LegP3Text">\u2003</span></p>'
+            '<p>(i) Untagged limb.</p>'
+            '</div>'
+        )
+
+        markdown = LegislationTransformer().transform(src, citation="Example reg. 8")
+
+        lines = [line.strip() for line in markdown.splitlines() if line.strip()]
+        self.assertEqual(["(a)", "(i) Untagged limb."], lines[-2:])
+        self.assertEqual(1, lines.count("(a)"))
+
     def test_closing_words_are_not_duplicated_into_their_container(self):
         """Closing words are emitted once, in source order, and a provision
         whose text sits inside a container is not emitted twice."""

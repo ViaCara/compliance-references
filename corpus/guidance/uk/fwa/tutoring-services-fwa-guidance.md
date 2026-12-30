@@ -7,7 +7,7 @@ citation: "GOV.UK, Tutoring services: guidance for complying with Fair Work Agen
 source_uri: "https://www.gov.uk/guidance/tutoring-services-guidance-for-complying-with-fair-work-agency-fwa-legislation"
 source_format: html
 revision_id: "2026-04-07T08:00:00+01:00"
-content_sha256: 6a4407b03923b7749773826c522b1d12cf5f3b0f52c3d7a66ddc1803067be6ff
+content_sha256: 30799bc5978c9dc1852af5043b836afbf26788e26a168702c6c911197ba888c7
 last_fetched: 2026-12-30
 language: en-GB
 enforcement_status: guidance
@@ -61,6 +61,17 @@ review by kylewelsby pending._
 > criminal offence.
 
 ## Why the business model is important (payment mechanisms)
+
+> Employment businesses either engage the worker directly or indirectly
+> through an umbrella company. As such, the employment business has an
+> obligation to pay the worker directly for all hours worked. If the
+> worker is engaged by an employment business through an umbrella
+> company, the employment business must pay the umbrella company for all
+> hours worked by the worker and the umbrella company then pays the
+> worker for all hours worked less any deductions. It is a criminal
+> offence for an employment business to withhold payment from a
+> work-seeker for hours they have worked on any of the grounds in
+> regulation 12.
 
 > Employment agencies are prohibited by regulation 8 of the conduct
 > regulations from paying or being involved with paying work-seekers they
