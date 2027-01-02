@@ -68,6 +68,9 @@ class ResearchAnonymisationSourceTests(unittest.TestCase):
             "ico-special-category-data": [
                 "child psychotherapists; and",
                 "the inferred data is special category data regardless of how confident you are that the inference is correct",
+                "'Legal claims' in this context isn't limited to current legal proceedings.",
+                "Although there is no actual or expected court claim, the purpose is to establish that the hairdresser is fulfilling their duty of care",
+                "You must be able to justify why processing of this specific data is 'necessary' to establish, exercise or defend the legal claim.",
             ],
             "ico-ai-and-data-protection": [
                 "In the vast majority of cases, the use of AI will involve a type of processing likely to result in a high risk",

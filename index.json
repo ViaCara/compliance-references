@@ -3486,6 +3486,7 @@
       "special-category-data",
       "health-data",
       "explicit-consent",
+      "legal-claims",
       "inferences",
       "dpia"
     ],
@@ -3493,10 +3494,10 @@
     "id": "ico-special-category-data",
     "jurisdiction": "uk",
     "path": "guidance/uk/ico/special-category-data.md",
-    "revision_id": "DC.Date 29 October 2026, fetched 2026-11-03",
-    "sha": "4899f4554d397a42710bd99e638decb3a6349bb7eca4bf843ed7a975284288b6",
+    "revision_id": "DC.Date 29 October 2026, fetched 2027-01-02",
+    "sha": "f317c482450f32bae5f61f584b824f7bac266844aacf84597b4270bf6d8f6471",
     "source_uri": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/",
-    "summary": "Curated from 'What is special category data?', 'What are the rules on special category data?', 'What are the conditions for processing?' and 'What are the substantial public interest conditions?', as updated in October 2026 for the Data (Use and Access) Act 2025. Health data definition and scope, inferred special category data, the need for both an Article 6 basis and an Article 9 condition, the meaning of 'necessary', mandatory DPIA triggers, explicit consent, the Article 9(2)(h) health or social care condition with its confidentiality safeguard and the s.204 list of health professionals (which names child psychotherapists and arts therapists), the Article 9(2)(j) research condition with the Article 84B and 84C safeguards, the table of when each Schedule 1 substantial public interest condition needs a substantial public interest, a reason for not seeking consent and an appropriate policy document, and what an appropriate policy document must contain.",
+    "summary": "Curated from 'What is special category data?', 'What are the rules on special category data?', 'What are the conditions for processing?' and 'What are the substantial public interest conditions?', as updated in October 2026 for the Data (Use and Access) Act 2025. Health data definition and scope, inferred special category data, the need for both an Article 6 basis and an Article 9 condition, the meaning of 'necessary', mandatory DPIA triggers, explicit consent, the Article 9(2)(f) legal claims condition (not limited to current proceedings, with a record kept although no claim is expected among its examples, and limited to the specific data that is necessary), the Article 9(2)(h) health or social care condition with its confidentiality safeguard and the s.204 list of health professionals (which names child psychotherapists and arts therapists), the Article 9(2)(j) research condition with the Article 84B and 84C safeguards, the table of when each Schedule 1 substantial public interest condition needs a substantial public interest, a reason for not seeking consent and an appropriate policy document, and what an appropriate policy document must contain.",
     "title": "Special category data"
   },
   {
