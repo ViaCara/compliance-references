@@ -6,9 +6,9 @@ kind: curated_quotes
 citation: ICO special category data guidance
 source_uri: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/"
 source_format: html
-revision_id: DC.Date 29 October 2026, fetched 2026-11-03
-content_sha256: 4899f4554d397a42710bd99e638decb3a6349bb7eca4bf843ed7a975284288b6
-last_fetched: 2026-11-18
+revision_id: DC.Date 29 October 2026, fetched 2027-01-02
+content_sha256: f317c482450f32bae5f61f584b824f7bac266844aacf84597b4270bf6d8f6471
+last_fetched: 2027-01-02
 language: en-GB
 enforcement_status: guidance
 ---
@@ -263,6 +263,42 @@ _First-party ICO guidance on Article 9 UK GDPR and the DPA 2018 Schedule 1 condi
 >
 > If you need to process special category data to provide a contractual service to a person, explicit consent may be available as your condition for processing that data, even if it's a condition of service. But you must demonstrate consent is still freely given. In particular, that the processing is objectively necessary to perform the contractual service and not just included in your terms for broader business purposes.
 
+## (f) Legal claims and judicial acts
+
+> Article 9(2)(f) permits you to process special category data if:
+>
+> "processing is necessary for the establishment, exercise or defence of legal claims or whenever courts or tribunals are acting in their judicial capacity".
+>
+> You don't need a DPA schedule 1 condition to rely on this condition or an appropriate policy document.
+>
+> **Legal claims**
+>
+> You must show that the purpose of the processing is to establish, exercise or defend legal claims. 'Legal claims' in this context isn't limited to current legal proceedings. It includes processing necessary for:
+>
+> * actual or prospective court proceedings;
+> * obtaining legal advice; or
+> * establishing, exercising or defending legal rights in any other way.
+>
+> **Example**
+>
+> An employer is being sued by an employee following an accident at work. The employer wants to pass the details of the accident to its solicitors to obtain legal advice on its position and potentially to defend the claim. The information about the accident includes details of the employee's injuries, which qualify as health data. The purpose of the disclosure is to establish the employer's legal position and to defend the claim.
+>
+> **Example**
+>
+> A professional trust and estate practitioner advises a client on setting up a trust to provide for a disabled family member. The adviser processes the health data of the beneficiary for this purpose. Although there is no active legal claim before the courts, this is still for the purpose of establishing the legal claims of the trust beneficiary for the purposes of this condition.
+>
+> **Example**
+>
+> A hairdresser conducts a patch test on a client to check that they won't have an allergic reaction to a hair dye. The hairdresser records when their client took the test and the results. The hairdresser is therefore processing health data about the client's allergies. Although there is no actual or expected court claim, the purpose is to establish that the hairdresser is fulfilling their duty of care to the client and to defend against any potential personal injury claims in the event of an adverse reaction.
+>
+> You must be able to justify why processing of this specific data is 'necessary' to establish, exercise or defend the legal claim. The use of this data has to be relevant and proportionate, and you must only collect the data you need.
+>
+> **Judicial acts**
+>
+> This condition also applies whenever a court (or tribunal) is acting in its judicial capacity.
+>
+> If you are a court, you may apply this condition whenever you're processing special category data in your judicial capacity. If the processing isn't part of your judicial duties, this condition doesn't apply. Instead, you need to look for an alternative condition to be able to process special category data.
+
 ## (h) Health or social care
 
 > Article 9(2)(h) permits you to process special category data if:
@@ -435,4 +471,4 @@ _First-party ICO guidance on Article 9 UK GDPR and the DPA 2018 Schedule 1 condi
 
 ## Provenance
 
-Quoted verbatim from the ICO's live guidance, retrieved 2026-11-03 from the pages named in the introduction. `ico.org.uk` returns HTTP 403 to a default automated user agent; retrieved with `curl` and a standard browser User-Agent header. Each quote is copied from one HTML paragraph or list item in page order; a list item is shown as a `*` bullet and keeps the page's own punctuation. Examples, further-reading boxes and external-resource lists are omitted. Two source paragraphs run list items together inline (the list of the ten Article 9(2) conditions, and the list of the 23 substantial public interest conditions); they are quoted as the page renders them. The table of substantial public interest conditions is rendered as a Markdown table with the page's own cell text. Crown copyright, reused under the Open Government Licence v3.0.
+Quoted verbatim from the ICO's live guidance, retrieved 2026-11-03 from the pages named in the introduction. `ico.org.uk` returns HTTP 403 to a default automated user agent; retrieved with `curl` and a standard browser User-Agent header. Each quote is copied from one HTML paragraph or list item in page order; a list item is shown as a `*` bullet and keeps the page's own punctuation. The section on condition (f) was added on 2027-01-02 from the same page, whose `DC.Date` still read 29 October 2026, and keeps its three examples; elsewhere examples are omitted. Further-reading boxes and external-resource lists are omitted. Two source paragraphs run list items together inline (the list of the ten Article 9(2) conditions, and the list of the 23 substantial public interest conditions); they are quoted as the page renders them. The table of substantial public interest conditions is rendered as a Markdown table with the page's own cell text. Crown copyright, reused under the Open Government Licence v3.0.
